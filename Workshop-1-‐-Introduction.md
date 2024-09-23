@@ -35,7 +35,7 @@ Now you are ready to work with a real robot or start the simulation.
    Use as few commands as possible.
 
 # 3 Simulator
-1. To start the simulator, open the terminal and execute the following commands:
+1. To start the simulator, open a new terminal in VSCode (look for the `+`button in the terminal tab or from the Menu bar at the top) and execute the following commands:
    ```
    ros2 launch limo_gazebosim limo_gazebo_diff.launch.py
    ```
