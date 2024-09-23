@@ -8,7 +8,7 @@ The repository is a good starting point for your code development in this module
 
 1. Clone the repository to your local computer: from Explorer, click on Clone Repository and provide the URL https://github.com/LCAS/CMP9767. Then select the repository destination folder (e.g. Documents) and if prompted, open the repository in VSC and approve the trust option. The local folder structure should be the same as the GitHub repository.
 
-1. Re-open the repository in the container. The first time it happens, this will take some time (minutes), but eventually, the build script will open automatically the browser window with the lite desktop (no-VNC). Click on "Connect" and enter the password `vscode` when prompted.
+1. Re-open the repository in the container. The first time it happens, this will take some time (minutes), but eventually, the build script will open automatically the browser window with the lite desktop (no-VNC). If it doesn't, click on the button "PORTS" at the top of the VSCode terminal, look at the column "Forwarded Address" and hover with your moouse on top of "localhost:5801". Now, click the second icon in the shape of a planet associated with the command "Open in Browser". Once the browser is open on a VNC webpage, click on "Connect" and enter the password `vscode` when prompted.
 
 Now you are ready to work with a real robot or start the simulation.
 
