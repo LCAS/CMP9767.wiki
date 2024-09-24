@@ -39,10 +39,17 @@ Now you are ready to work with a real robot or start the simulation.
    ```
    ros2 launch limo_gazebosim limo_gazebo_diff.launch.py
    ```
+   By looking at your browser, you should see something like in the following image:
+   ![image](https://github.com/user-attachments/assets/e9f48305-4f76-4ecb-a17e-b3cfc8f046f5)
+
+
 1. Inspect the simulated robot and its sensors by running `rviz2` in another terminal window with the following config file `src/limo_gazebosim/rviz/urdf.rviz`. 
    ```
    rviz2 -d /opt/ros/lcas/src/limo_ros2/src/limo_gazebosim/rviz/urdf.rviz
    ```
+   Now, a new application opened within the browser tab, as follows:
+   ![image](https://github.com/user-attachments/assets/0fbd9d8f-73ef-4c64-b65a-fdd266720a0a)
+
 1. Repeat the tasks from Section 3 which used the real robot but this time in the simulated environment.
 
 # 4 Additional tasks
