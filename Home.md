@@ -6,7 +6,3 @@ This repository is a companion resource for the Robot Programming module, CMP976
 ## Workshops
  * [Workshop 1 - Introduction](https://github.com/LCAS/CMP9767/wiki/Workshop-1-%E2%80%90-Introduction)
  * [Workshop 2 - Introspecting your robot](https://github.com/LCAS/CMP9767/wiki/Workshop-2-%E2%80%90-Introspecting-your-robot)
-
-
-## Troubleshooting
- * [FAQ](https://github.com/LCAS/CMP9767/wiki/Troubleshooting)
