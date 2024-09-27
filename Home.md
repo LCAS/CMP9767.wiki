@@ -4,7 +4,8 @@ This repository is a companion resource for the Robot Programming module, CMP976
  * If you are new to Linux, Python, ROS2 check out these [useful notes](../../wiki/Useful-Resources).
 
 ## Workshops
-[Workshop 1 - Introduction](https://github.com/LCAS/CMP9767/wiki/Workshop-1-%E2%80%90-Introduction)
+ * [Workshop 1 - Introduction](https://github.com/LCAS/CMP9767/wiki/Workshop-1-%E2%80%90-Introduction)
+ * [Workshop 2 - Introspecting your robot](https://github.com/LCAS/CMP9767/wiki/Workshop-2-%E2%80%90-Introspecting-your-robot)
 
 
 ## Troubleshooting
