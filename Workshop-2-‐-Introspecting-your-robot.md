@@ -7,6 +7,11 @@ If you are not familiar yet, please refer to [Workshop 1](https://github.com/LCA
 
 1. Inspect the robot's nodes and topics by using the `ros2 node` and `ros2 topic` commands (in a new terminal). When you type the command without any additional arguments, you should see all available options. Display and compare the format of the following topics `/odom`, `/scan`, `/tf` and `/camera/color/image_raw`. You might want to also refer to the official [node](https://docs.ros.org/en/foxy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html) and [topic](https://docs.ros.org/en/foxy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html) tutorials.
 
+    HINT: remember, you may need to change the `Fixed frame`in Rviz to 'base_link' or another one on which the sensor messages are published.
+
+    ![6151d46ebc7433645173d2a3_rviz_viz_fixed_frame-3088611736](https://github.com/user-attachments/assets/3bf097f7-46f1-40d4-bfba-8b5537fade3a)
+
+
 2. Now, let us use the graphical visualiser [RVIZ](https://github.com/ros2/rviz) to look at the robot and its sensor topics. Start by typing
    ```
    rviz2 -d src/limo_description/rviz/model_sensors_real.rviz
