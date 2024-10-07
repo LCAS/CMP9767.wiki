@@ -28,7 +28,7 @@ Please refer to [Workshop 1](https://github.com/LCAS/CMP9767/wiki/Workshop-1-%E2
 * Optional (only if you feel confident enough in ROS, not essential):
   * Discuss the dependencies you may need and consider
   * Complete the `package.xml` with your own information,
-* look at [useful resources](https://github.com/LCAS/CMP9767_LIMO/wiki/Useful-Resources#software-engineering--version-control-system-git)  if you don't know git workflows
+* look at [useful resources](https://github.com/LCAS/CMP9767/wiki/Useful-Resources)  if you don't know git workflows
 * decide on a name for your repository and create it to keep all your work in it (e.g, `cmp9767_code`) - you may want to follow the [official instructions](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html).
 * add your own package(s) to the repository and keep track of *all* developments there. Only add your implementation to your source code repository (what is under `src/` in your workspace)
   * you may want to include here the `tflistener` or the `mover script, or even the script you wrote as part of Workshop 2
