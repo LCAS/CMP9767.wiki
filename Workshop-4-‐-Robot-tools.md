@@ -20,14 +20,26 @@
 
     `ros2 bag [-o bagfilename] <topics>` 
 
-    and then to replay the recorded file: 
+    You can stop the recording using `CTRL + C` in the terminal when you are recording. After the recording, replay the recorded file: 
 
     `ros2 bag play <filename>`
 
      Some of the sensor topics on the real robot might require overriding QoS policies which is covered in the following [article](https://docs.ros.org/en/humble/How-To-Guides/Overriding-QoS-Policies-For-Recording-And-Playback.html).
 
-4. Some scenarios might involve streaming directly from camera/images (e.g. for testing, training and annotation without robot). The most straightforward way is to use the `image_publisher` package. The node can be run as follows 
+    As part of this task, meanwhile, you navigate your robot around using the teleoperation node ( `ros2 run teleop_twist_keyboard teleop_twist_keyboard`), record a rosbag containing the topic `/odom`, `/limo/depth_camera_link/points`, and `/scan`. Now, open `Rviz` with the following command
+
+    `rviz2 -d /opt/ros/lcas/src/limo_ros2/src/limo_gazebosim/rviz/urdf.rviz`
+
+    select as `Fixed frame` the `base_link` if it's not already set, and add an `Odometry` visualization marker by clicking on the `Add` button and then on the `Topic` tab.
+   
+  
+    ![image](https://github.com/user-attachments/assets/22c39730-1ee3-4d3a-b257-be9182879c17)
+
+    Once added, expand the drop-down menu and untick the `Covariance` option. Now, kill the gazebo simulation or the Zenoh connection to your robot. You can verify there are no topics streamed to your workstation if `ros2 topic list` doesn't show anything else than `/rosout` and `/parameter_events`.
+    At this point, please play the rosbag you previously recorded and look at the topics recorded in Rviz.
+
+4. (Bonus) Some scenarios might involve streaming directly from camera/images (e.g. for testing, training and annotation without a robot). The most straightforward way is to use the `image_publisher` package. The node can be run as follows 
 
     `ros2 run image_publisher image_publisher_node <input>` 
      
-    where input can be both a video file name (e.g. `test.mp4`) or camera device (e.g. `/dev/video0`).
+    where input can be both a video file name (e.g. `test.mp4`) or a camera device (e.g. `/dev/video0`).
