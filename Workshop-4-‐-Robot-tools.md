@@ -73,7 +73,7 @@ The following instructions do apply either if you are developing a solution on a
   **Always Please make sure you keep this implementation safe (i.e. commit it to GitHub) - to help you in that, look at [useful resources](https://github.com/LCAS/CMP9767/wiki/Useful-Resources)  if you don't know git workflows**
 
 
-# Task 3 (option) - Start moving the robot autonomously
+# Task 3 - Start moving the robot autonomously
 
 For this task, you are required to work in simulation for the time being.
 
