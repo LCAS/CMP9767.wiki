@@ -77,12 +77,17 @@ The following instructions do apply either if you are developing a solution on a
 
 For this task, you are required to work in simulation for the time being.
 
+0. First, install some missing packages for autonomous navigation, by opening a new terminal in your VS Code and running
+
+   `sudo apt install ros-humble-nav2-*`
+
+
 1. Launch the simulation in the same way you did for Task #1.
 
 2. Launch the navigation stack by invoking the following command
-   ```bash
-   ros2 launch limo_navigation limo_navigation.launch.py  
-   ```
+   
+   `ros2 launch limo_navigation limo_navigation.launch.py`
+
 
 3. Notice how obstacles got inflated by a safety area which is not traversable by the robot. You can read more about it [here](http://wiki.ros.org/costmap_2d).
 
