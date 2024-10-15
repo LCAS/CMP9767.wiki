@@ -93,6 +93,10 @@ For this task, you are required to work in simulation for the time being.
 
 4. Try to send a robot goal by using the `2D Goal Pose` button in the top bar in Rviz. A green arrow will appear at the point where you click on your mouse, and releasing the click the new goal will be sent to the robot.
 
+   
+    ![image](https://github.com/user-attachments/assets/3f94b267-d1f7-45f2-b818-604a39ebefa7)
+
+
 5. Appreciate how your robot will never traverse the inflated area.
 
 6. Inspect the `tf_tree` (do you remember how to do it?) to see how it changed since the previous workshops, and inspect any new topics you may see in the console.
