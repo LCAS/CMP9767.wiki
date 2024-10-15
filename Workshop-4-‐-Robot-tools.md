@@ -43,3 +43,51 @@
     `ros2 run image_publisher image_publisher_node <input>` 
      
     where input can be both a video file name (e.g. `test.mp4`) or a camera device (e.g. `/dev/video0`).
+
+# Task 2 - Create a local workspace for developing your code
+
+The following instructions do apply either if you are developing a solution on a PC and you are interfacing with the simulator, or if you are controlling the real LIMO robot.
+
+1. Basically, follow https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Creating-A-Workspace/Creating-A-Workspace.html 
+ * e.g. create a directory `cmp9767_ws` as the root of your workspace. Usually, this is located in the `home` directory of your system
+    ```bash
+    mkdir -p $HOME/cmp9767_ws/src
+    ```
+2. Optional (only if you feel confident enough in ROS, not essential):
+  * Discuss the dependencies you may need and consider
+  * Complete the `package.xml` with your own information,
+
+3. decide on a name for your repository and create it to keep all your work in it (e.g, `cmp9767_code`) - you may want to follow the [official instructions](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html).
+    ```bash
+    cd $HOME/cmp9767_ws/src
+    mkdir cmp9767_code
+    cd cmp9767_code
+    ```
+
+. create your own package(s) in the workspace and keep track of *all* developments there. Only add your implementation to your source code repository (what is under `src/` in your workspace)
+    ```bash
+    ros2 pkg create --build-type ament_python <package_name>
+    ```
+  * you may want to include here the `tflistener` or the `mover` script, or even the script you wrote as part of Workshop 2. To better understand the structure of a package, please refer to the `cmp9767_tutorial` package that comes with the Docker image of this module.
+
+  **Always Please make sure you keep this implementation safe (i.e. commit it to GitHub) - to help you in that, look at [useful resources](https://github.com/LCAS/CMP9767/wiki/Useful-Resources)  if you don't know git workflows**
+
+
+# Task 3 (option) - Start moving the robot autonomously
+
+For this task, you are required to work in simulation for the time being.
+
+1. Launch the simulation in the same way you did for Task #1.
+
+2. Launch the navigation stack by invoking the following command
+   ```bash
+   ros2 launch limo_navigation limo_navigation.launch.py  
+   ```
+
+3. Notice how obstacles got inflated by a safety area which is not traversable by the robot. You can read more about it [here](http://wiki.ros.org/costmap_2d).
+
+4. Try to send a robot goal by using the `2D Goal Pose` button in the top bar in Rviz. A green arrow will appear at the point where you click on your mouse, and releasing the click the new goal will be sent to the robot.
+
+5. Appreciate how your robot will never traverse the inflated area.
+
+6. Inspect the `tf_tree` (do you remember how to do it?) to see how it changed since the previous workshops, and inspect any new topics you may see in the console.
