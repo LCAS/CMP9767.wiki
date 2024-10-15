@@ -8,6 +8,10 @@
 
     You can also skip the image topic arguments and select an image topic from the list available through GUI.
 
+    
+    ![image](https://github.com/user-attachments/assets/e7fad55f-05aa-480f-bf4c-dc6938cf4c6d)
+
+
 2. The basic tool for viewing and saving images is [`image_view`](https://wiki.ros.org/image_view) but has some limitations when it comes to accepting topics with different QoS settings. We can still use those tools for the image stream originating from the simulated robot: 
    
     `ros2 run image_view image_view --ros-args -r image:=/limo/depth_camera_link/image_raw`
