@@ -18,7 +18,7 @@
 
 3. The [rosbag2](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html) package allows for convenient recording and replaying of different types of ROS topics, including the images. To record the rosbag file, issue 
 
-    `ros2 bag [-o bagfilename] <topics>` 
+    `ros2 bag record [-o bagfilename] <topics>` 
 
     You can stop the recording using `CTRL + C` in the terminal when you are recording. After the recording, replay the recorded file: 
 
