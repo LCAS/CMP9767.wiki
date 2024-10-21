@@ -8,3 +8,4 @@ This repository is a companion resource for the Robot Programming module, CMP976
  * [Workshop 2 - Introspecting your robot](https://github.com/LCAS/CMP9767/wiki/Workshop-2-%E2%80%90-Introspecting-your-robot)
  * [Workshop 3 - TF and Sensors](https://github.com/LCAS/CMP9767/wiki/Workshop-3-%E2%80%90-TFs-and-Sensors)
  * [Workshop 4 - Robot Tools](https://github.com/LCAS/CMP9767/wiki/Workshop-4-%E2%80%90-Robot-tools)
+ * [Workshop 5 - Navigation](https://github.com/LCAS/CMP9767/wiki/Workshop-5-%E2%80%90-Navigation)
