@@ -2,7 +2,7 @@
 
 For this task, you are required to work in simulation for the time being.
 
-1. Launch the simulation in the same way you did for Task #1.
+1. Launch the simulation in the way you learnt in the previous weeks - you can check the dedicated Wiki pages if you don't remember how to do it.
 
 2. Launch the navigation stack by invoking the following command
    
