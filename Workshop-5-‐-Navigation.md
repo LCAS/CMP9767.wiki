@@ -2,17 +2,29 @@
 
 For this task, you are required to work in simulation for the time being.
 
-1. Launch the simulation.
+1. Launch the simulation in the same way you did for Task #1.
 
 2. Launch the navigation stack by invoking the following command
-   ```bash
-   ros2 launch limo_navigation limo_navigation.launch.py  
-   ```
-3. Notice how obstacles got inflated by a safety area which is not traversable by the robot. You can read more about it [here](http://wiki.ros.org/costmap_2d).
+   
+   `ros2 launch limo_navigation limo_navigation.launch.py`
 
-4. Try to send a robot goal by using the `2D Goal Pose` button in the top bar in Rviz. A green arrow will appear at the point where you click on your mouse, and releasing the click, the new goal will be sent to the robot.
 
-5. Inspect the `tf_tree` to see how it changed since the previous workshops, and inspect any new topics you may see in the console.
+3. Add a new `Map` type marker for your `local_costmap` topic, and set the `Color scheme` to `costmap`. Notice how obstacles got inflated by a safety area which is not traversable by the robot. You can read more about it [here](http://wiki.ros.org/costmap_2d).
+
+    ![image](https://github.com/user-attachments/assets/411f1e6b-6e8d-47ca-8d13-b3eeef193d3a)
+
+
+4. Try to send a robot goal by using the `2D Goal Pose` button in the top bar in Rviz. A green arrow will appear at the point where you click on your mouse, and releasing the click the new goal will be sent to the robot.
+
+   
+    ![image](https://github.com/user-attachments/assets/3f94b267-d1f7-45f2-b818-604a39ebefa7)
+
+
+5. Appreciate how your robot will never traverse the inflated area.
+
+6. Inspect the `tf_tree` (do you remember how to do it?) to see how it changed since the previous workshops, and inspect any new topics you may see in the console.
+
+    ![image](https://github.com/user-attachments/assets/965d96dc-f23a-46e5-a4b3-d81e7f90a419)
 
 # Task 2 - Inspect the global plan and the local trajectory
 
