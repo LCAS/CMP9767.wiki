@@ -32,21 +32,29 @@ For this task, you are required to work in simulation for the time being.
 
 2. Change colours so you can differentiate between the paths. 
 
-3. You should be able now to send the robot from the Rviz interface to any place by specifying `2D Nav Goal` from the top menu. You can select the target position of the robot on the map and its orientation using the arrow.
+3. You should be able now to send the robot from the Rviz interface to any place by specifying `2D Goal Pose` from the top menu. You can select the target position of the robot on the map and its orientation using the arrow.
 
-4. Inspect how the global and local paths differ, meanwhile the robot is approaching the destination point.
+4. Inspect how the global and local paths differ, while the robot is approaching the destination point.
+    ![image](https://github.com/user-attachments/assets/e4fee0bf-39d7-43d2-9ce7-d585a5b48df8)
+
 
 # Task 3 - Obstacle avoidance
 
 1. Add to Rviz the local and global costmaps, setting their visualisation style from `map` to `costmap`.
+   
+    ![image](https://github.com/user-attachments/assets/c12e615a-70f6-4a3e-aef3-054c348790d4)
+
 
 1. Navigate close to the map borders and investigate if the robot can operate safely in the presence of borders. 
 
-1. Inspect the `limo_navigation/params/nav2_params.yaml` file and change the values for `inflation_radius` layer such that the robot does not get stuck near the walls. This change will be reflected the next time you launch the simulation.
+1. Inspect the `/opt/ros/lcas/install/limo_navigation/share/limo_navigation/params/nav2_params.yaml` file and change the values for `inflation_radius` layer such that the robot does not get stuck near the walls. This change will be reflected the *next* time you launch the simulation.
 
     1.1 These values can be dynamically reconfigured on the fly by opening `ros2 run rqt_gui rqt_gui` or by simply typing `rqt` from the console and then from the menu bar `Plugins/Configuration/Dynamic Reconfigure`. Please select `global_costamp` or `local_costamp` in the menu on the left, and you should be able to visualise all the parameters you can change.
 
 1. In the simulator, place an obstacle in front of the robot and issue a navigation goal in a straight line behind the obstacle. Note the behaviour of the robot. For the local costmap, change values of the `inflation_layer` and `obstacle_layer` to ensure the safe operation of the robot in the presence of local obstacles.
+
+    ![image](https://github.com/user-attachments/assets/1cf97aab-c30d-4061-9795-b77b89d65a27)
+
 
 # Task 4 - (Global) Planner
 
