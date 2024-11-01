@@ -41,7 +41,7 @@ Let's try yourself now to find a new set of waypoints for your custom applicatio
 
 ### Notes
 
-* In case the robot has difficulties in navigating from waypoint to waypoint in case they are too close to obstacles, remember you can modify some parameters of the `global/local costmap`, either by:
+* In case the robot has difficulties in navigating from waypoint to waypoint in case they are too close to obstacles, remember you can modify some parameters (e.g., 'robot_radius' for increasing the robot footprint, 'inflation_radius' for increasing safety space around obstacles) of the `global/local costmap`, either by:
 
   - inspecting the `/opt/ros/lcas/install/limo_navigation/share/limo_navigation/params/nav2_params.yaml` file and change the values for `inflation_radius` layer such that the robot does not get stuck near the walls. This change will be reflected the *next* time you launch the simulation.
 
