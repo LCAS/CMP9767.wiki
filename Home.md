@@ -10,3 +10,4 @@ This repository is a companion resource for the Robot Programming module, CMP976
  * [Workshop 4 - Robot Tools](https://github.com/LCAS/CMP9767/wiki/Workshop-4-%E2%80%90-Robot-tools)
  * [Workshop 5 - Navigation](https://github.com/LCAS/CMP9767/wiki/Workshop-5-%E2%80%90-Navigation)
  * [Workshop 6 - Navigation II](https://github.com/LCAS/CMP9767/wiki/Workshop-6-%E2%80%90-Navigation-II)
+ * [Workshop 7 - Localisation](https://github.com/LCAS/CMP9767/wiki/Workshop-7-%E2%80%90-Localisation)
