@@ -15,7 +15,8 @@
 
 1. To reinitialise the particles, when your robot gets lost for example, you can call `ros2 service call /reinitialize_global_localization std_srvs/srv/Empty` to re-initialise all particles uniformly over the map. Try it out at different locations on the map and test out different navigation strategies (e.g. spinning, approaching the wall) to see which one is the most effective in re-aligning the robot's pose. 
 
-1. The quality of AMCL estimation heavily depends on the initial pose estimate - try out different "guesses" which should be close, medium and far from the actual location of the robot and see how these affect the quality of estimation and its convergence. 
-   * This can be done by modifying the parameters set in `limo_navigation/params/nav2_params.yaml`
+1. The quality of AMCL estimation heavily depends on various parameters which are defined in a separate yaml file (`/opt/ros/lcas/install/limo_navigation/share/limo_navigation/params/nav2_params.yaml` by default). Our tutorial package provides a separate copy of that file in `src/cmp9767_tutorial/params/nav2_params.yaml` which you can adopt for your use case and commit to your own project. To run the navigation node with the custom parameters issue the following command: `ros2 launch limo_navigation limo_navigation.launch.py params_file:=src/cmp9767_tutorial/params/nav2_params.yaml`. If you run the node with the simulator add `use_sim_time=true` option to the launch line. To quickly test the new param file, set the initial x position to 1.0 (`amcl:ros__parameters:initial_pose:x: 1.0`) and see if the change is reflected in the rviz window.
 
-1. Try out other critical parameters of the amcl node (number of particles (min, max), resample interval) and observe the difference in the results. 
+1. Now try out different "guesses" which should be close, medium and far from the actual location of the robot and see how these affect the quality of estimation and its convergence. 
+
+1. Try out other critical parameters of the [AMCL node](https://docs.nav2.org/configuration/packages/configuring-amcl.html) (number of particles (min, max), resample interval) and observe the difference in the localisation results whilst navigating the arena. 
