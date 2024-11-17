@@ -8,7 +8,7 @@ First, synchronise your fork with the main repository on GitHub (`Sync fork`) as
 * Run RViz with the config file from the Limo's navigation toolbox ` rviz2 -d /opt/ros/lcas/install/limo_navigation/share/limo_navigation/rviz/limo_navigation.rviz`.
 * Use the teloperation node to drive the robot around and cover the entire environment to complete the map: `ros2 run teleop_twist_keyboard teleop_twist_keyboard`.
 * Save the created map using _map_saver_: `ros2 run nav2_map_server map_saver_cli -f my_map`.
-* Inspect the created files including _my_map.yaml_ and _.pgm_. It is a good practice to store these files in the `maps` folder of your development package (e.g. in `uol_cmp9767_tutorial/maps/`). 
+* Inspect the created files including _my_map.yaml_ and _.pgm_. It is a good practice to store these files in the `maps` folder of your development package (e.g. in `cmp9767_tutorial/maps/`). 
 * You can now terminate the slam_toolbox and restart the simulator. To use the newly created map, launch the navigation stack with an additional parameter specifying the map file: `ros2 launch limo_navigation limo_navigation.launch.py map:=my_map.yaml use_sim_time:=true`. If your map files are stored in the maps folder, remember to source your workspace first and then issue `ros2 launch limo_navigation limo_navigation.launch.py map:=src/cmp9767_tutorial/maps/my_map.yaml use_sim_time:=true`. Note the performance of the robot localisation component whilst navigating around.
 
 ## Task 2 - Making Changes
