@@ -20,8 +20,8 @@ Changing slam_toolbox parameters
 * Establish input arguments for the online_async_launch node: `ros2 launch slam_toolbox online_async_launch.py --show-args`. Note the `slam_params_file` argument and the default location of the config file.
 * Make a local copy of the default config file: `cp /opt/ros/humble/share/slam_toolbox/config/mapper_params_online_async.yaml .`
 * Make changes to some key parameters in that file: e.g. increase the map resolution to 0.01. 
-* Launch the toolbox with the modified config file: `ros2 launch slam_toolbox online_async_launch.py slam_params_file:=mapper_params_online_async.yaml` and note the changes to the resulting map. Experiment with other parameters and note the behaviour of the mapping toolbox.
-* If you would like to keep that file, store it in the config folder of your package.
+* Launch the toolbox with the modified config file: `ros2 launch slam_toolbox online_async_launch.py slam_params_file:=mapper_params_online_async.yaml` and note the changes to the resulting map. You can just experiment with other parameters and note the behaviour of the mapping toolbox.
+* If you want to keep that file, store it in the config folder of your package.
 
 ## Task 3 - The Real Stuff!
-* Run the slam_toolbox on the robot, map the lab and use the map with the navigation stack to direct the robot to selected points in the environment. Identify the difficult spots - what might be the reasons for lower performance in such places?
+* Run the slam_toolbox on the robot, map the lab and use the map with the navigation stack to direct the robot to selected points in the environment. Identify the difficult spots - what might be the reasons for the lower performance in such places?
