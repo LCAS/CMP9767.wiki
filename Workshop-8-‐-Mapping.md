@@ -17,7 +17,7 @@ Changes in the Environment
 
 Changing the slam_toolbox parameters
 * Read about the slam_toolbox [key parameters](https://github.com/SteveMacenski/slam_toolbox#toolbox-params).
-* A copy of the parameter file for the slam toolbox ([mapper_params_online_async.yaml]()) is stored in the 'cmp9767_tutorial/config' folder. Make changes to some key parameters in that file: e.g. increase the map resolution to 0.01. 
+* A copy of the parameter file for the slam toolbox ([mapper_params_online_async.yaml](https://github.com/LCAS/CMP9767/blob/main/src/cmp9767_tutorial/config/mapper_params_online_async.yaml)) is stored in the 'cmp9767_tutorial/config' folder. Make changes to some key parameters in that file: e.g. increase the map resolution to 0.01. 
 * Launch the toolbox with the modified config file: `ros2 launch slam_toolbox online_async_launch.py slam_params_file:=src/cmp9767_tutorial/config/mapper_params_online_async.yaml` and note the changes to the resulting map. You can just experiment with other parameters and note the behaviour of the mapping toolbox.
 
 ## Task 3 - The Real Stuff!
