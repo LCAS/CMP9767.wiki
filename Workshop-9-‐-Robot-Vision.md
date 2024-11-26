@@ -1,16 +1,10 @@
 # In progress...
 
-## Preparations
- * Have the [simulation](https://github.com/LCAS/CMP9767_LIMO/wiki/Workshop-5-%E2%80%90-Simulation-and-workspaces) and the [LIMO robot](https://github.com/LCAS/CMP9767_LIMO/wiki/Workshop-1-%E2%80%90-Introduction) ready for comparisons. If you work with the simulator please remember to pull the latest changes to the docker image or, if you work on your own installation of the software, from the [repo](https://github.com/LCAS/limo_ros2). If you work with the real robot, pull the latest changes from the  [repo](https://github.com/LCAS/limo_ros2) after you ssh to the robot and just before you start the container.
+## Preliminaries
 
- ## Task 1: Tools
-1. RQt tools are very convenient for inspecting image topics. Whilst the cameras on the real/simulated robot are running, issue the following command to visualise the colour image (check for image topic as these are slightly different for real/simulated robot): `ros2 run rqt_image_view rqt_image_view --ros-args -r image:=/limo/depth_camera_link/image_raw`. You can also skip the image topic arguments and select an image topic from the list available through GUI.
+First, synchronise your fork with the main repository on GitHub (`Sync fork`) as some structural changes were made and new files were added. Then clone or pull the repository to your local PC and re-open it in the dev container using VSC. Rebuild the updated packages `colcon build --symlink-install`, and source the workspace `source install/setup.bash`.
 
-1. The [rosbag2](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html) package allows for convenient recording and replaying of different types of ROS topics including the images. To record the rosbag file, issue `ros2 bag [-o bagfilename] <topics>` and then to replay the recorded file: `ros2 bag play <filename>`. Some of the sensor topics on the real robot might require overriding QoS policies which is covered in the following [article](https://docs.ros.org/en/humble/How-To-Guides/Overriding-QoS-Policies-For-Recording-And-Playback.html).
-
-1. Some scenarios might involve streaming directly from camera/images (e.g. for testing, training and annotation without the robot). The most straightforward way is to use the `image_publisher` package. The node can be run as follows `ros2 run image_publisher image_publisher_node <input>` where input can be both a video file name (e.g. `test.mp4`) or camera device (e.g. `/dev/video0`).
-
-## Task 2: Colour detection
+## Task 1: Colour detection
 * Run the simulator and insert a coloured object (e.g. a construction cone) from the object library in front of the robot. You might need to adjust the size of the cone so that it fits entirely into the image.
 * Create a ROS package `opencv_test`, which should depend on `cv_bridge` and `rclpy` (see the [practical example](https://github.com/LCAS/CMP9767_LIMO/wiki/Practical-Examples#create-a-new-package-and-node-for-opencv-applications) how to build the package with a node from scratch.)
 * Be inspired by the following example [`opencv_test.py`](https://github.com/LCAS/CMP9767_LIMO/blob/main/uol_cmp9767_tutorial/uol_cmp9767_tutorial/opencv_test.py) and develop a Python node which subscribes to the camera of your LIMO robot, and e.g. masks out a specific colour in the image (e.g. orange for the construction cone). For masking out, the OpenCV function [`inRange`](https://docs.opencv.org/3.4/da/d97/tutorial_threshold_inRange.html) can be quite handy as also used in [this code](https://github.com/LCAS/teaching/blob/42132582719f52c6e941b2d7eb372715a530f856/cmp3103m-code-fragments/scripts/color_contours.py#L33-L35).
