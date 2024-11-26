@@ -44,3 +44,11 @@ First, read about [YOLO](https://pjreddie.com/darknet/yolo/), and even the origi
 * Build the package: `colcon build --symlink-install`
 * Source your workspace and run as `ros2 launch darknet_ros darknet_ros.launch`. Check the [darknet_ros](https://github.com/leggedrobotics/darknet_ros) repo for details on how the object information is being published.
 * Adapt the detector into your vision-based controller.
+
+## Custom simulated worlds
+
+This task is designed to help you create custom simulated scenarios needed for the assessment. The package contains now a folder called `worlds` which contains a simple custom-made Gazebo world called [`custom_world.world`](https://github.com/LCAS/CMP9767/blob/main/src/cmp9767_tutorial/worlds/custom_world.world) which you can use it with the simulated limo robot by running the following command: `ros2 launch limo_gazebosim limo_gazebo_diff.launch.py world:=src/cmp9767_tutorial/worlds/custom_world.world`.
+
+You can easily create your own worlds in the Gazebo simulator (to run it, simply type `gazebo` in the command line) starting from scratch. To test that functionality, add a number of objects to the scene and then save the world in the `src/cmp9767_tutorial/worlds` folder. Relaunch the robot simulator with your newly created world to test that everything works as expected.    
+
+
