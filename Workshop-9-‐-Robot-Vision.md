@@ -28,12 +28,12 @@ First, synchronise your fork with the main repository on GitHub (`Sync fork`) as
 
 ## Task 4: CNN-based object detection [optional]
 
-Try out the above tasks but with a CNN-based object detector instead.
+Try out the above tasks but with a CNN-based object detector instead. Keep your simulator (or the real robot) running.
 
 First, read about [YOLO](https://pjreddie.com/darknet/yolo/), and even the original [paper](https://pjreddie.com/media/files/papers/yolo_1.pdf).
 
-* Clone a humble branch of the darknet_ros fork from our repository into your workspace `git clone -b humble --recursive https://github.com/LCAS/darknet_ros.git`
-* Edit `darknet_ros/config/ros.yaml` to use the correct image topic, e.g.: 
+* Clone a humble branch of the darknet_ros fork from our repository into the `src` folder of your workspace `git clone -b humble_cpu --recursive https://github.com/LCAS/darknet_ros.git`
+* Edit `darknet_ros/config/ros.yaml` to use the correct image topic (`/limo/depth_camera_link/image_raw` for the simulated and `/camera/color/image_raw` for the real robot), e.g.: 
     ```
       darknet_ros:
          ros__parameters:
@@ -42,8 +42,8 @@ First, read about [YOLO](https://pjreddie.com/darknet/yolo/), and even the origi
                   topic: /limo/depth_camera_link/image_raw
     ```
 * Build the package: `colcon build --symlink-install`
-* Source your workspace and run as `ros2 launch darknet_ros darknet_ros.launch`. Check the [darknet_ros](https://github.com/leggedrobotics/darknet_ros) repo for details on how the object information is being published.
-* Adapt the detector into your vision-based controller.
+* Source your workspace `source install/setup.bash` and run the node as `ros2 launch darknet_ros darknet_ros.launch`. Check the [darknet_ros](https://github.com/leggedrobotics/darknet_ros) repo for details on how the object information is being published.
+* Adapt the detector to your vision-based controller from the previous task.
 
 ## Custom simulated worlds
 
