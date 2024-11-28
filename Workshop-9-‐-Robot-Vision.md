@@ -42,7 +42,7 @@ First, read about [YOLO](https://pjreddie.com/darknet/yolo/), and even the origi
                   topic: /limo/depth_camera_link/image_raw
     ```
 * Build the package: `colcon build --symlink-install`
-* Source your workspace `source install/setup.bash` and run the node as `ros2 launch darknet_ros darknet_ros.launch`. Check the [darknet_ros](https://github.com/leggedrobotics/darknet_ros) repo for details on how the object information is being published.
+* Source your workspace `source install/setup.bash` and run the node as `ros2 launch darknet_ros darknet_ros.launch.py`. Check the [darknet_ros](https://github.com/leggedrobotics/darknet_ros) repo for details on how the object information is being published.
 * Adapt the detector to your vision-based controller from the previous task.
 
 ## Custom simulated worlds
