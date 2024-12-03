@@ -28,4 +28,4 @@ The repository contains a new node [`detector_3d.py`](https://github.com/LCAS/CM
 * Try the setup out with multiple objects of the same colour.
 
 ## Task 4 - Real robot
-* Try the detector on the real robot with real colour objects. You will need to adjust the camera/image topics and color2depth aspect ratio as per instructions in the code. Try it out with the odometry first and then use map-based navigation.
+* Try the detector on the real robot with real colour objects. You will need to set the `real_robot` variable to `True` and adjust the ranges of the colour filters. Try it out with the odometry first and then use map-based navigation.
