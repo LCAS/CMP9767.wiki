@@ -14,3 +14,4 @@ This repository is a companion resource for the Robot Programming module, CMP976
  * [Workshop 8 - Mapping](https://github.com/LCAS/CMP9767/wiki/Workshop-8-%E2%80%90-Mapping)
  * [Workshop 9 - Robot Vision](https://github.com/LCAS/CMP9767/wiki/Workshop-9-%E2%80%90-Robot-Vision)
  * [Workshop 10 - 3D Vision](https://github.com/LCAS/CMP9767/wiki/Workshop-10-%E2%80%90-3D-Vision)
+ * [Workshop 11 - Object Counting](https://github.com/LCAS/CMP9767/wiki/Workshop-11-%E2%80%90-Object-counting)
