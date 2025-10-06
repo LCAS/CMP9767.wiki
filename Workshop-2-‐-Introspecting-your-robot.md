@@ -7,10 +7,6 @@ If you are not familiar yet, please refer to [Workshop 1](https://github.com/LCA
 
 1. Inspect the robot's nodes and topics by using the `ros2 node` and `ros2 topic` commands (in a new terminal). When you type the command without any additional arguments, you should see all available options. Display and compare the format of the following topics `/odom`, `/scan`, `/tf` and `/camera/color/image_raw`. You might want to also refer to the official [node](https://docs.ros.org/en/foxy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html) and [topic](https://docs.ros.org/en/foxy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html) tutorials.
 
-    HINT: remember, you may need to change the `Fixed frame`in Rviz to 'base_link' or another one on which the sensor messages are published.
-
-    ![6151d46ebc7433645173d2a3_rviz_viz_fixed_frame-3088611736](https://github.com/user-attachments/assets/3bf097f7-46f1-40d4-bfba-8b5537fade3a)
-
 
 2. Now, let us use the graphical visualiser [RVIZ](https://github.com/ros2/rviz) to look at the robot and its sensor topics. Start by typing
    ```
@@ -18,16 +14,22 @@ If you are not familiar yet, please refer to [Workshop 1](https://github.com/LCA
    ``` 
    which uses a pre-defined configuration file, and you should see the interface with a robot model and its sensor data displayed in the robot's touch screen (and your VNC screen too!). To get familiar with the interface, adjust the laser scan visualisation options and see how these affect the output. Try to add new visualisation for sensors not included in the provided configuration (e.g. odometry).
 
+  
+   <img width="800" alt="image" src="https://github.com/user-attachments/assets/a8f6b313-01a1-479f-a51b-ec266f93287a" />
+
+
 3. Teleoperation. Leave the RVIZ running. In a new terminal, start the keyboard teleoperation node 
    ```
    ros2 run teleop_twist_keyboard teleop_twist_keyboard
-   `` 
+   ```
+
    and drive the robot around using the keyboard. Have fun, but pay attention to other robots and your human fellows, though!
 
 4. Let's now send some basic robot control commands using ROS topics. The robot's speed can be controlled by the `/cmd_vel` topic. Use the `ros2 topic pub` functionality to send a single `Twist` message (linear and angular velocity command) as in this example:
    ```
    ros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.5}}"
    ``` 
+
    Now, adjust the linear components of the `Twist` message and see the resulting trajectory.
 
 5. Using your knowledge of the topic publishing, issue a series of commands that will drive the robot:
