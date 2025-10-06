@@ -14,7 +14,7 @@ If you are not familiar yet, please refer to [Workshop 1](https://github.com/LCA
 
 2. Now, let us use the graphical visualiser [RVIZ](https://github.com/ros2/rviz) to look at the robot and its sensor topics. Start by typing
    ```
-   rviz2 -d src/limo_description/rviz/model_sensors_real.rviz
+   rviz2 -d /opt/ros/lcas/install/limo_description/share/limo_description/model_sensors_real.rviz
    ``` 
    which uses a pre-defined configuration file, and you should see the interface with a robot model and its sensor data displayed in the robot's touch screen (and your VNC screen too!). To get familiar with the interface, adjust the laser scan visualisation options and see how these affect the output. Try to add new visualisation for sensors not included in the provided configuration (e.g. odometry).
 
