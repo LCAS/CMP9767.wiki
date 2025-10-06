@@ -21,7 +21,7 @@ Now you are ready to work with a real robot or start the simulation.
 1. Now, let us use the graphical visualiser [RVIZ](https://github.com/ros2/rviz) to look at the robot and its sensor topics. Start by typing
 
    ```bash
-   rviz2 -d /opt/ros/lcas/src/limo_ros2/src/limo_description/rviz/model_sensors_real.rviz
+   rviz2 -d /opt/ros/lcas/install/limo_description/share/limo_description/rviz/model_sensors_real.rviz
    ``` 
 
    which uses a pre-defined configuration file, and you should see the interface with a robot model and its sensor data displayed in the remote desktop. To get familiar with the interface, adjust the laser scan visualisation options and see how these affect the output. Try to add new visualisation for sensors not included in the provided configuration (e.g. odometry).
@@ -55,7 +55,7 @@ Now you are ready to work with a real robot or start the simulation.
 
 1. Inspect the simulated robot and its sensors by running `rviz2` in another terminal window with the following config file `src/limo_gazebosim/rviz/urdf.rviz`. 
    ```
-   rviz2 -d /opt/ros/lcas/src/limo_ros2/src/limo_gazebosim/rviz/urdf.rviz
+   rviz2 -d /opt/ros/lcas/install/limo_gazebosim/share/limo_gazebosim/rviz/urdf.rviz
    ```
    Now, a new application opened within the browser tab, as follows:
    ![image](https://github.com/user-attachments/assets/0fbd9d8f-73ef-4c64-b65a-fdd266720a0a)
