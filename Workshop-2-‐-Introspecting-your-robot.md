@@ -84,3 +84,5 @@ def main(args=None):
 if __name__ == '__main__':
     main()
 ```
+
+For the time being, since we don't have our own ROS package, save your `move_circle.py` file in the `src` folder of your workspace, and then run it as a simple Python script `python3 move_circle.py`.
