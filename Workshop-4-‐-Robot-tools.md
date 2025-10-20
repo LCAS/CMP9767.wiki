@@ -64,7 +64,7 @@ The following instructions do apply either if you are developing a solution on a
     cd cmp9767_code
     ```
 
-. create your own package(s) in the workspace and keep track of *all* developments there. Only add your implementation to your source code repository (what is under `src/` in your workspace)
+4. create your own package(s) in the workspace and keep track of *all* developments there. Only add your implementation to your source code repository (what is under `src/` in your workspace)
     ```bash
     ros2 pkg create --build-type ament_python <package_name>
     ```
