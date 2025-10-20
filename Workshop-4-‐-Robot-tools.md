@@ -28,7 +28,7 @@
 
     As part of this task, meanwhile, you navigate your robot around using the teleoperation node ( `ros2 run teleop_twist_keyboard teleop_twist_keyboard`), record a rosbag containing the topic `/odom`, `/limo/depth_camera_link/points`, and `/scan`. Now, open `Rviz` with the following command
 
-    `rviz2 -d /opt/ros/lcas/src/limo_ros2/src/limo_gazebosim/rviz/urdf.rviz`
+    `rviz2 -d /opt/ros/lcas/install/limo_gazebosim/share/limo_gazebosim/rviz/urdf.rviz`
 
     select as `Fixed frame` the `base_link` if it's not already set, and add an `Odometry` visualization marker by clicking on the `Add` button and then on the `Topic` tab.
    
