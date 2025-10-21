@@ -16,7 +16,7 @@ Please refer to [Workshop 1](https://github.com/LCAS/CMP9767/wiki/Workshop-1-%E2
 ( If rqt_tf_tree is not installed. install with `sudo apt update && sudo apt install ros-humble-rqt-tf-tree`
 1. find a way to display the position of the robot's camera (which frame does it have?) in global (`/odom`) coordinates
     * you may either implement Python code, following the [TranformListener example](https://docs.ros.org/en/humble/Tutorials/Intermediate/Tf2/Writing-A-Tf2-Listener-Py.html) or the given [`tf_listener.py`](https://github.com/LCAS/CMP9767/blob/main/src/cmp9767_tutorial/cmp9767_tutorial/tf_listener.py), or
-    * figure out how to use a command-line tool: `ros2 run tf2_ros tf_echo`
+    * figure out how to use a command-line tool: `ros2 run tf2_ros tf2_echo`
 1. Based on the given [`tf_listener.py`](https://github.com/LCAS/CMP9767/blob/main/src/cmp9767_tutorial/cmp9767_tutorial/tf_listener.py) and on last week's [`mover.py`](https://github.com/LCAS/CMP9767/blob/main/src/cmp9767_tutorial/cmp9767_tutorial/mover.py), devise your own Python code. Create a publisher that publishes `geometry_msgs/PoseStamped` messages at the position of the *closest* laser scan reading and displays this pose in Rviz. Some useful pointers:
     * First, answer which frame the laser scans are in!
     * If you wonder how to get from `ranges` to coordinates, the community is never far away: https://answers.ros.org/question/304562/x-y-and-z-coordinates-in-laserscan/
