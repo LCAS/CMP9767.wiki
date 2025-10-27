@@ -1,3 +1,67 @@
+# Task 0 - Your own code repository
+
+This guide outlines the steps required to set up your module repository and initialise a new **ROS 2 package** within it.
+
+1. GitHub Repository Setup
+
+    * **Ensure you have a GitHub account** at `https://github.com/`.
+    * **Generate a new repository** from the University of Lincoln template:
+        * Navigate to the module's code template: **`https://github.com/UoL-SoCS/cmp9767-ws`**.
+        * Click the **'Use this template'** button.
+       * Choose your account as the owner and provide a descriptive **Repository name** (e.g., `cmp9767-your-name-module`).
+
+2. Local Setup and Cloning
+
+    * Open your terminal and navigate to your chosen development directory (e.g., `cd ~`).
+    * **Clone** your newly created repository to your local machine:
+
+        ```bash
+        # IMPORTANT: Replace 'YourUsername/your-new-repo-name.git' with your actual repository URL
+        git clone [https://github.com/YourUsername/your-new-repo-name.git](https://github.com/YourUsername/your-new-repo-name.git)
+        ### ```
+
+3. Create the ROS 2 Package
+
+    The cloned repository contains the top-level **`src`** folder, which serves as the source space for your **Colcon workspace**. You will create your new package inside this folder.
+
+    * Navigate into the source directory of your local repository:
+
+        ```bash
+        cd your-new-repo-name/src
+        ```
+
+    * Use the `ros2 pkg create` command to generate the package skeleton. You must specify the build type (`ament_cmake` for C++ or `ament_python` for Python) and any dependencies.
+
+        * **For a Python Package:**
+            ```bash
+            # Replace 'my_ros2_package' with your chosen package name
+            ros2 pkg create --build-type ament_python my_ros2_package rclpy std_msgs
+            ```
+
+4. Build and Source (Colcon)
+
+    These steps compile your new code and make it available in your ROS 2 environment using the **Colcon** build tool.
+
+    * Return to the root directory of your Colcon workspace:
+
+        ```bash
+        cd ..
+        ```
+
+    * **Build** the entire workspace using Colcon:
+
+        ```bash
+        colcon build
+        ```
+
+    * **Source** the setup file to register the new packages in your current terminal session:
+
+        ```bash
+        source install/setup.bash
+        ```
+
+    * *Tip:* You should ensure your main ROS 2 distribution's setup file is sourced first (e.g., `source /opt/ros/humble/setup.bash`), followed by the workspace-specific `install/setup.bash` command, for everything to work properly!
+
 # Task 1 - Start moving the robot autonomously
 
 For this task, you are required to work in simulation for the time being.
