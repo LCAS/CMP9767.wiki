@@ -22,7 +22,7 @@ For this task, you are required to work in simulation for the time being.
 
 5. Appreciate how your robot will never traverse the inflated area.
 
-6. Inspect the `tf_tree` (do you remember how to do it?) to see how it changed since the previous workshops, and inspect any new topics you may see in the console.
+6. Inspect the `tf_tree` (do you remember how to do it? - you may need to install the plugin first if not available) to see how it changed since the previous workshops, and inspect any new topics you may see in the console.
 
     ![image](https://github.com/user-attachments/assets/965d96dc-f23a-46e5-a4b3-d81e7f90a419)
 
