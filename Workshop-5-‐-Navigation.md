@@ -60,6 +60,10 @@ This guide outlines the steps required to set up your module repository and init
         source install/setup.bash
         ```
 
+    * Any Python script you are going to write yourself needs to be put within the `src` folder of your ROS package, and you need to specify in the `setup.py` the name of the script you want to install and make visible.
+
+    * Remember to push online any changes you introduce to the local copy of your code, especially if working on a shared lab machine. You can find more information on how to use Git, [here](https://git-scm.com/docs/gittutorial).
+
     * *Tip:* You should ensure your main ROS 2 distribution's setup file is sourced first (e.g., `source /opt/ros/humble/setup.bash`), followed by the workspace-specific `install/setup.bash` command, for everything to work properly!
 
 # Task 1 - Start moving the robot autonomously
