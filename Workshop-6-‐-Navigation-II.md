@@ -13,7 +13,7 @@ For this task, you are required to work in simulation for the time being.
 
     ![image](https://github.com/user-attachments/assets/411f1e6b-6e8d-47ca-8d13-b3eeef193d3a)
 
-4. Inspect the new file `demo_inspection.py` that has been added to the repository of the module. It contains a list of user defined waypoints that the robot will follow using a `BasicNavigator` approach.
+4. Inspect the file [demo_inspection.py](https://github.com/LCAS/CMP9767/blob/main/src/cmp9767_tutorial/cmp9767_tutorial/demo_inspection.py) that has been added to the repository of the module. It contains a list of user defined waypoints that the robot will follow using a `BasicNavigator` approach.
 
 5. Now, run the autonomous waypoints-based navigation by typing in a new terminal
 
