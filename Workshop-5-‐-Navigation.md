@@ -35,7 +35,7 @@ This guide outlines the steps required to set up your module repository and init
         * **For a Python Package:**
             ```bash
             # Replace 'my_ros2_package' with your chosen package name
-            ros2 pkg create --build-type ament_python my_ros2_package rclpy std_msgs
+            ros2 pkg create --build-type ament_python my_ros2_package --dependencies rclpy std_msgs
             ```
 
 4. Build and Source (Colcon)
