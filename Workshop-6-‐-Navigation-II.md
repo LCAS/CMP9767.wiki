@@ -37,6 +37,8 @@ Let's try yourself now to find a new set of waypoints for your custom applicatio
 
 3. Teleoperate the robot where you would like the robot to stop and modify the `inspection_route` list in the `demo_inspection.py` file such that each element of the list is in the format `[pos_x, pos_y, or_x, or_y, or_z, or_w]` by using the values that are printed in console.
 
+    1. For this task, you may want to have your own ROS package, and store the modified file in it. If you didn't do it already, it's a good idea to follow Task 0 from the [last week](https://github.com/LCAS/CMP9767/wiki/Workshop-5-%E2%80%90-Navigation). 
+
 4. Once you are happy with the list of waypoints, try the `demo_inspection.py` file with your own modification.
 
 ### Notes
