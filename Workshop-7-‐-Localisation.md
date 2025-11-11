@@ -42,10 +42,10 @@ First, synchronise your fork with the main repository on GitHub (`Sync fork`) as
    > Where to put the file for the course rep  
    > Create a worlds/ directory in your package (e.g., my_ros_pkg/worlds/) and save `my_lab.world` there, so it’s version-controlled and portable.
 
-1.  To launch a Limo simulation in your new environment, we need to pass the path of the saved file to the launch file.
+1.  To launch a Limo simulation in your new environment, we need to pass the path (relative or absolute) of the saved file to the launch file.
     
     ```bash
-    ros2 launch limo_gazebosim limo_gazebo_diff.launch.py world:=$(ros2 pkg prefix --share my_ros_pkg)/worlds/my_lab.world
+    ros2 launch limo_gazebosim limo_gazebo_diff.launch.py world:=src/my_ros2_package/my_ros2_package/worlds/office2.world
     ```
     Under the hood, this passes the world file to `gzserver.launch.py` (Gazebo Classic). If a world isn’t specified correctly, `gazebo_ros` falls back to empty.world, so be explicit.
 
