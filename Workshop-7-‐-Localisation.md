@@ -32,7 +32,10 @@ First, synchronise your fork with the main repository on GitHub (`Sync fork`) as
 
 1. Open the *Building Editor* (Edit → _Building Editor_ or Ctrl+B) to draw walls/rooms, doors, floors; save the building and return to the main scene. 
 
-1. In the main scene, use the *Insert* panel to drag models (tables, cones, hydrants, etc.). The classic model database includes, for example, fire_hydrant, fire_hose_long, and fire_station. 
+   <img width="1280" alt="image" src="https://github.com/user-attachments/assets/d7d33021-491b-4d83-95a5-c5f8b2a792af" />
+
+
+1. In the main scene, use the *Insert* panel to drag models (tables, cones, hydrants, etc.). 
 
 1. File → *Save World As…*. Save as `my_lab.world` (SDF). Gazebo stores/downloads models under ~/.gazebo/models and resolves model URIs from local folders, environment variables, and the online database. 
 
