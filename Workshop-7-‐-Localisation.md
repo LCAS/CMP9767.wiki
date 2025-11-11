@@ -24,4 +24,25 @@ First, synchronise your fork with the main repository on GitHub (`Sync fork`) as
 
 1. Now try out different "guesses" which should be close, medium and far from the actual location of the robot and see how these affect the quality of estimation and its convergence. 
 
-1. Try out other critical parameters of the [AMCL node](https://docs.nav2.org/configuration/packages/configuring-amcl.html) (number of particles (min, max), resample interval) and observe the difference in the localisation results whilst navigating the arena. 
+1. Try out other critical parameters of the [AMCL node](https://docs.nav2.org/configuration/packages/configuring-amcl.html) (number of particles (min, max), resample interval) and observe the difference in the localisation results whilst navigating the arena.
+
+## Task 2 - Build your custom world
+
+1. Start Gazebo: `gazebo` (first launch may download models). 
+
+1. Open the *Building Editor* (Edit → _Building Editor_ or Ctrl+B) to draw walls/rooms, doors, floors; save the building and return to the main scene. 
+
+1. In the main scene, use the *Insert* panel to drag models (tables, cones, hydrants, etc.). The classic model database includes, for example, fire_hydrant, fire_hose_long, and fire_station. 
+
+1. File → *Save World As…*. Save as `my_lab.world` (SDF). Gazebo stores/downloads models under ~/.gazebo/models and resolves model URIs from local folders, environment variables, and the online database. 
+
+   > Where to put the file for the course rep  
+   > Create a worlds/ directory in your package (e.g., my_ros_pkg/worlds/) and save `my_lab.world` there, so it’s version-controlled and portable.
+
+1.  To launch a Limo simulation in your new environment, we need to pass the path of the saved file to the launch file.
+    
+    ```bash
+    ros2 launch limo_gazebosim limo_gazebo_diff.launch.py world:=$(ros2 pkg prefix --share my_ros_pkg)/worlds/my_lab.world
+    ```
+    Under the hood, this passes the world file to `gzserver.launch.py` (Gazebo Classic). If a world isn’t specified correctly, `gazebo_ros` falls back to empty.world, so be explicit.
+
