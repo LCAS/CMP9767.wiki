@@ -49,6 +49,8 @@ First, synchronise your fork with the main repository on GitHub (`Sync fork`) as
     ```
     Under the hood, this passes the world file to `gzserver.launch.py` (Gazebo Classic). If a world isn’t specified correctly, `gazebo_ros` falls back to empty.world, so be explicit.
 
-   <img width="1280" alt="image" src="https://github.com/user-attachments/assets/f36c728a-ae98-4796-98e9-e117b4a7c4fb" />
+    <img width="1280" alt="image" src="https://github.com/user-attachments/assets/f36c728a-ae98-4796-98e9-e117b4a7c4fb" />
+
+    > Note: you won't be able to perform autonomous waypoint navigation in this new environment, since you don't have a map for it! You will learn more about it during the mapping workshop in the future, but for now you can focus on building the assessment scenario you like the most!
 
 
