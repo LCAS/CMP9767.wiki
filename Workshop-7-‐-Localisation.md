@@ -12,7 +12,11 @@
    
    `ros2 launch limo_navigation limo_navigation.launch.py` 
 
-1. In `rviz` check the `AMCL cloud` box to see the AMCL particles indicated in blue. You can also uncheck the TF and RobotModel visualisations to see them better.
+1. In `rviz` check the `AMCL cloud` box to see the AMCL particles indicated in blue. You can also uncheck the TF and RobotModel visualisations to see them better (NB: if you don't see them, try to send a goal pose to make the robot move a tiny bit).
+
+    
+    <img width="1280" alt="image" src="https://github.com/user-attachments/assets/10a5b57f-a4af-4b01-80a8-977c97714cb9" />
+
 
 1. Now, teleoperate the robot (e.g. by using 2D Nav Goal in rviz as described in [Workshop 5](https://github.com/LCAS/CMP9767/wiki/Workshop-5-%E2%80%90-Navigation) or by using keyboard `ros2 run teleop_twist_keyboard teleop_twist_keyboard`) and note the behaviour of the AMCL particles together with localisation quality. 
 
