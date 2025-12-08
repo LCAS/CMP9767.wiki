@@ -21,7 +21,7 @@ The repository contains a new node [`detector_3d.py`](https://github.com/LCAS/CM
 ## Task 3 - Object localisation in a map
 
 * Change the detector so that the `global_frame` corresponds now to the `map` frame.
-    * You may want to create your own copy inside the 'scripts' folder of your own ROS package (the one you will use for your submission).
+    * You may want to create your own copy inside the main folder of your own ROS package (the one you will use for your submission).
 * In addition to the simulator, run the navigation node together with rviz visualisation.
 * Set up the simulation as above with the colour object in front of the robot.
 * Run the updated detector, and add `/object_location` topic to rviz.
