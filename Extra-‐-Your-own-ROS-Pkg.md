@@ -76,4 +76,6 @@ This guide outlines the steps required to set up your module repository and init
     # ...
     ```
 
+    You can also have a look at [this file](https://github.com/LCAS/CMP9767/blob/main/src/cmp9767_tutorial/setup.py) for inspiration.
+
 6. Remember to push online any changes you introduce to the local copy of your code, especially if working on a shared lab machine. You can find more information on how to use Git, [here](https://git-scm.com/docs/gittutorial).
