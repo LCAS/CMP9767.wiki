@@ -15,7 +15,7 @@ The repository contains a new node [`detector_3d.py`](https://github.com/LCAS/CM
 
 * Now, launch the simulator with the default environment: `ros2 launch limo_gazebosim limo_gazebo_diff.launch.py`.
 * Insert a coloured red object in Gazebo and place the object in front of the robot. You might need to move the robot and the ball manually into a location with more free space around. 
-* Run the `detector_3d` node by issuing `ros2 run rob2002_tutorial detector_3d`. You should see the debug windows visualising the image processing pipeline with colour and depth images. The node outputs the detected objects in 3d as the `/limo/object_location` topic.
+* Run the `detector_3d` node by issuing `ros2 run cmp9767_tutorial detector_3d`. You should see the debug windows visualising the image processing pipeline with colour and depth images. The node outputs the detected objects in 3d as the `/limo/object_location` topic.
 * Move the colour object around and note its position in Gazebo (right-click on the object and inspect its pose property in the left panel of the simulator) and compare to the output of the detector. Why is there a discrepancy between the calculated location and values read from the simulator?
 
 ## Task 3 - Object localisation in a map
