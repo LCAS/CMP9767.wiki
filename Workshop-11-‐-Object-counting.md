@@ -16,6 +16,7 @@ The repository contains a new node [`counter_3d.py`](https://github.com/LCAS/CMP
 
 The new counter allows the robot to register objects from different viewpoints. 
  * Run the keyboard teleoperation node `ros2 run teleop_twist_keyboard teleop_twist_keyboard` and slowly move the robot around so that you register also those objects which were outside of the robot's field of view.
+    * You may want to create your own copy inside the main folder of your own ROS package (the one you will use for your submission).
  * The counter's key parameter is `detection_threshold`. Set that to different values and note its behaviour with different robot speeds and object sizes.
 
 ## Task 3 - Real robot
