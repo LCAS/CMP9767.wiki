@@ -1,4 +1,4 @@
-This repository is a companion resource for the Robot Programming module, CMP9767, at the University of Lincoln. You will find here details about the development environment enabling work with the robots, the description of practical tasks for each week, and practical instructions for the assignment.
+This repository is a companion resource for the Mobile Robot Navigation module, CMP9767, at the University of Lincoln. You will find here details about the development environment enabling work with the robots, the description of practical tasks for each week, and practical instructions for the assignment.
 
 ## Getting Started
  * If you are new to Linux, Python, ROS2 check out these [useful notes](../../wiki/Useful-Resources).
