@@ -14,7 +14,7 @@ Now you are ready to work with a real robot or start the simulation.
 
 # 2 Basic operations on a real robot
 
-1. Setup up the real LIMO robot by following points 3 and 4 of the following [instructions](https://github.com/LCAS/limo_ros2/wiki/Using-the-real-Limo-Robot) (NB: don't clone the repository at the previous link, simply turn the robot on, connect Zenoh bridge, and come back this page).
+1. Setup up the real LIMO robot by following points [3](https://github.com/LCAS/limo_ros2/wiki/Using-the-real-Limo-Robot#3-setting-up-your-robot) and [4](https://github.com/LCAS/limo_ros2/wiki/Using-the-real-Limo-Robot#4-connect-your-devcontainer-to-the-robot-using-zenoh) of the following [instructions](https://github.com/LCAS/limo_ros2/wiki/Using-the-real-Limo-Robot) (NB: don't clone the repository at the previous link, simply turn the robot on, connect Zenoh bridge, and come back this page).
 
 1. Inspect the robot's nodes and topics by using the `ros2 node` and `ros2 topic` commands (in a new terminal). When you type the command without any additional arguments, you should see all available options. Display and compare the format of the following topics `/odom`, `/scan`, `/tf` and `/camera/color/image_raw`. You might want to also refer to the official [node](https://docs.ros.org/en/foxy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html) and [topic](https://docs.ros.org/en/foxy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html) tutorials.
 
