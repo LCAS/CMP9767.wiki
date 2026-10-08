@@ -86,3 +86,32 @@ if __name__ == '__main__':
 ```
 
 For the time being, since we don't have our own ROS package, save your `move_circle.py` file in the `src` folder of your workspace, and then run it as a simple Python script `python3 move_circle.py`.
+
+## Optional extension tasks
+
+Try these if you finish the main Workshop 2 activities early. They extend ROS introspection and velocity control. TF and sensor-frame work will be covered in Workshop 3.
+
+### 1. Trace the command and odometry topics (about 10 minutes)
+
+While teleoperation or your controller is running, use the ROS 2 node and topic tools to find:
+
+- Which node publishes `/cmd_vel`, and which node or nodes subscribe to it?
+- Which node publishes `/odom`?
+- What message type does each topic use?
+
+Draw a small node-and-topic diagram. Explain which topic carries a command and which reports the robot’s motion.
+
+### 2. Predict and test a circle (about 10–15 minutes)
+
+Use a constant-velocity controller to try both pairs of values:
+
+- `linear.x = 0.10 m/s`, `angular.z = 0.20 rad/s`
+- `linear.x = 0.20 m/s`, `angular.z = 0.40 rad/s`
+
+Before testing, predict the ideal circle radius using `r ≈ v / ω`. Compare the two paths. What stayed similar, and what changed? Then reverse the sign of `angular.z` and observe the direction of travel.
+
+### 3. Program a square (stretch task, about 15 minutes)
+
+Adapt `move_circle.py` to drive a 1 m square using timed straight and turning segments. Publish a zero-velocity command when the sequence finishes.
+
+Compare this path with the square you drove using terminal commands. What might cause the robot to finish away from its starting point?
