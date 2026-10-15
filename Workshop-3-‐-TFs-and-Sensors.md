@@ -21,7 +21,49 @@ Please refer to [Workshop 1](https://github.com/LCAS/CMP9767/wiki/Workshop-1-%E2
     * First, answer which frame the laser scans are in!
     * If you wonder how to get from `ranges` to coordinates, the community is never far away: https://answers.ros.org/question/304562/x-y-and-z-coordinates-in-laserscan/
 
-# Task 3: Tutorial to create a ROS workspace and package
+# Task 3 — Modify your circle script to drive a square (20–25 minutes)
+
+Last week you created `move_circle.py` to publish velocity commands on `/cmd_vel`. Copy it and modify the copy to drive a 1 m square.
+
+First, in a terminal with your ROS environment ready, go to the directory containing last week’s script and make a copy:
+
+```bash
+cp move_circle.py move_square.py
+nano move_square.py
+```
+
+Keep the existing `/cmd_vel` publisher and `geometry_msgs/msg/Twist` message. Change the timer callback so it sends four repetitions of:
+
+1. Drive straight: `linear.x = 0.10`, `angular.z = 0.0` for about 10 seconds.
+2. Turn in place: `linear.x = 0.0`, `angular.z = 0.40` for about 3.9 seconds.
+
+Set the other `Twist` fields to zero. Use the timer to advance between timed stages. When the fourth turn finishes, publish a zero-velocity `Twist` and stop the sequence.
+
+Run the square in simulation:
+
+```bash
+python3 move_square.py
+```
+
+#### Measure and improve the result
+
+Before the run, record the robot’s starting position in `odom`:
+
+```bash
+ros2 run tf2_ros tf2_echo odom base_link
+```
+
+Record the `Translation` values, then press **Ctrl+C**. Run `move_square.py`. Once the robot has stopped, run the same TF command again and record its final position.
+
+Calculate the position error:
+
+```text
+error = sqrt((x_final - x_start)^2 + (y_final - y_start)^2)
+```
+
+Change one straight or turn duration, run the square again, and compare the error. Submit the two measurements and a brief explanation of what changed.
+
+# Task 4: Tutorial to create a ROS workspace and package
 
 * Basically, follow https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Creating-A-Workspace/Creating-A-Workspace.html 
  * e.g. create a directory `cmp9767m_ws` as the root of your workspace
