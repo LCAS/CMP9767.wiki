@@ -18,11 +18,21 @@
 
 3. The [rosbag2](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html) package allows for convenient recording and replaying of different types of ROS topics, including the images. To record the rosbag file, issue 
 
-    `ros2 bag record [-o bagfilename] <topics>` 
+    `ros2 bag record [-o BAG_NAME] <topics>` 
 
-    You can stop the recording using `CTRL + C` in the terminal when you are recording. After the recording, replay the recorded file: 
+    You can stop the recording using `CTRL + C` in the terminal when you are recording. Before replaying the bag, inspect it. Replace `BAG_NAME` with the name of the recording folder created by `ros2 bag record`.
 
-    `ros2 bag play <filename>`
+    ```bash
+    ros2 bag info BAG_NAME
+    ```
+
+    Note the recording duration, topics and message counts. Then replay the bag as described above and check whether `/scan` and the depth-camera point cloud appear in RViz with `base_link` as the fixed frame.
+
+    If either sensor does not appear, check its message frame and whether the replay includes the transforms needed to display it. 
+
+    After the recording, replay the recorded file: 
+
+    `ros2 bag play BAG_NAME`
 
      Some of the sensor topics on the real robot might require overriding QoS policies which is covered in the following [article](https://docs.ros.org/en/humble/How-To-Guides/Overriding-QoS-Policies-For-Recording-And-Playback.html).
 
