@@ -54,7 +54,46 @@
      
     where input can be both a video file name (e.g. `test.mp4`) or a camera device (e.g. `/dev/video0`).
 
-# Task 2 - Create a local workspace for developing your code
+# Task 2 - Visualise odometry drift around a square
+
+Reuse the `move_square.py` script you created in [Workshop 3, Task 3](https://github.com/LCAS/CMP9767/wiki/Workshop-3-%E2%80%90-TFs-and-Sensors#task-3--modify-your-circle-script-to-drive-a-square-2025-minutes). Run this activity in simulation or with the robot, as you did in Workshop 3.
+
+1. In RViz, change **Fixed Frame** from `base_link` to `odom`. This keeps the view anchored to the odometry frame as the robot moves.
+2. Add an **Odometry** display, or configure the one you already added:
+   - **Topic**: `/odom`
+   - Untick **Covariance**
+   - Set **Keep** to `500` so RViz retains the trajectory for the whole square.
+3. In a terminal, record the starting odometry position:
+
+   ```bash
+   ros2 topic echo /odom --once
+   ```
+
+   Note `pose.pose.position.x` and `pose.pose.position.y`.
+4. In another terminal, go to the directory containing `move_square.py` and run the script:
+
+   ```bash
+   python3 move_square.py
+   ```
+
+   Watch the `/odom` trajectory in RViz as the robot drives the square.
+5. When the robot has stopped, run the pose command again:
+
+   ```bash
+   ros2 topic echo /odom --once
+   ```
+
+   Note the final `x` and `y` positions.
+6. Calculate the estimated distance between the start and end positions:
+
+   ```text
+   error_xy = sqrt((x_end - x_start)^2 + (y_end - y_start)^2)
+   ```
+
+Does the trajectory close back on itself? Odometry is an estimate, so small errors during each straight segment or turn can accumulate around the loop. A gap between the estimated start and end positions is evidence of **odometry loop-closure error**; it does not by itself prove drift, since the robot may also have failed to follow a perfectly closed square. Briefly explain what you observe.
+
+
+# Task 3 - Create a local workspace for developing your code
 
 The following instructions do apply either if you are developing a solution on a PC and you are interfacing with the simulator, or if you are controlling the real LIMO robot.
 
@@ -83,7 +122,7 @@ The following instructions do apply either if you are developing a solution on a
   **Always Please make sure you keep this implementation safe (i.e. commit it to GitHub) - to help you in that, look at [useful resources](https://github.com/LCAS/CMP9767/wiki/Useful-Resources)  if you don't know git workflows**
 
 
-# Task 3 - Start moving the robot autonomously
+# Task 4 - Start moving the robot autonomously
 
 For this task, you are required to work in simulation for the time being.
 
