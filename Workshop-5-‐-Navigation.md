@@ -17,7 +17,7 @@ This guide outlines the steps required to set up your module repository and init
 
         ```bash
         # IMPORTANT: Replace 'YourUsername/your-new-repo-name.git' with your actual repository URL
-        git clone [https://github.com/YourUsername/your-new-repo-name.git](https://github.com/YourUsername/your-new-repo-name.git)
+        git clone https://github.com/YourUsername/your-new-repo-name.git
         ### ```
 
 3. Create the ROS 2 Package
