@@ -145,23 +145,18 @@ compare the original and filtered odometry in RViz.
    python3 move_square.py
    ```
 
-Watch the robot in Gazebo and the two trails in RViz. Repeat the square if
-space permits, and take a screenshot of the result. Use RViz's **Reset**
-button to clear the trails between experiments.
+   Watch the robot in Gazebo and the two trails in RViz. Repeat the square if space permits, and take a screenshot of the result. Use RViz's **Reset** button to clear the trails between experiments.
 
-### 5. What do you observe?
+5. What do you observe?
 
-- How similar are the two trajectories? Where do they differ most?
-- What happens to the estimates during the turns and after several laps?
-- Does either estimated path return to its starting point?
-- How could IMU measurements affect the filtered estimate?
-- How does this experiment relate to the AMCL localisation in Task 1?
+   - How similar are the two trajectories? Where do they differ most?
+   - What happens to the estimates during the turns and after several laps?
+   - Does either estimated path return to its starting point?
+   - How could IMU measurements affect the filtered estimate?
+   - How does this experiment relate to the AMCL localisation in Task 1?
 
-Odometry errors can accumulate as the robot moves, but a gap between the
-start and end of the square does not prove drift: the robot may not
-physically return to its exact starting position. Likewise, a smoother or
-more closed trajectory is not necessarily more accurate. An independent
-reference, such as Gazebo ground truth, would be needed to compare accuracy.
+   Odometry errors can accumulate as the robot moves, but a gap between the start and end of the square does not prove drift: the robot may not
+physically return to its exact starting position. Likewise, a smoother or more closed trajectory is not necessarily more accurate. An independent reference, such as Gazebo ground truth, would be needed to compare accuracy.
 
 
 ## Task 2 - Adaptive Monte Carlo Localization (AMCL)
