@@ -2,7 +2,169 @@
 
 [comment]: # ( First, synchronise your fork with the main repository on GitHub \(`Sync fork`\) as some structural changes were made and new files were added. Then clone or pull the repository to your local PC and re-open it in the dev container using VSC. Rebuild the updated packages `colcon build --symlink-install`, and source the workspace `source install/setup.bash`.)
 
-## Task 1 - Adaptive Monte Carlo Localization (AMCL)
+## Task 1 - Sensor fusion with an Extended Kalman Filter
+
+In this task, you will combine the robot's odometry and IMU measurements using
+an **Extended Kalman Filter (EKF)**. You will then run your square script and
+compare the original and filtered odometry in RViz.
+
+1. Start the simulation and check the sensors
+
+    Start the LIMO simulation:
+
+    ```bash
+    ros2 launch limo_gazebosim limo_gazebo_diff.launch.py
+    ```
+
+    In another terminal, check the available topics:
+
+    ```bash
+    ros2 topic list -t
+    ```
+
+    Find the odometry topic (`nav_msgs/msg/Odometry`) and the IMU topic (`sensor_msgs/msg/Imu`). The examples below assume `/odom` and `/imu`.
+
+    Inspect one message from each:
+
+    ```bash
+    ros2 topic echo /odom --once
+    ros2 topic echo /imu --once
+    ```
+
+    Record the odometry `header.frame_id` and `child_frame_id`. Also note the IMU `header.frame_id` and its `angular_velocity_covariance`.
+    Check that the EKF package is available:
+
+    ```bash
+    ros2 pkg prefix robot_localization
+   ```
+
+   > If the IMU topic is missing, its angular velocity is unavailable, or the
+   > package cannot be found, ask a demonstrator before continuing. An all-zero
+   > angular velocity covariance means its uncertainty is unknown.
+
+2. Configure the filter
+
+   In your course repository, create the configuration file:
+
+   ```bash
+   mkdir -p config
+   nano config/ekf_square.yaml
+   ```
+
+   Add the following:
+
+   ```yaml
+      ekf_filter_node:
+        ros__parameters:
+          frequency: 30.0
+          two_d_mode: true
+          use_sim_time: true
+          print_diagnostics: true
+          publish_tf: false
+
+      map_frame: map
+      odom_frame: odom
+      base_link_frame: base_link
+      world_frame: odom
+
+      # Use x, y and yaw from the original odometry.
+      odom0: /odom
+      odom0_config: [true,  true,  false,
+                     false, false, true,
+                     false, false, false,
+                     false, false, false,
+                     false, false, false]
+      odom0_queue_size: 10
+
+      # Use the IMU's angular velocity around the vertical axis.
+      imu0: /imu
+      imu0_config: [false, false, false,
+                    false, false, false,
+                    false, false, false,
+                    false, false, true,
+                    false, false, false]
+      imu0_queue_size: 10
+      ```
+
+   Save and close the file. If your topic or frame names differ, update:
+
+   - `odom0` and `imu0` to match your topics.
+   - `odom_frame` and `world_frame` to match the odometry `header.frame_id`.
+   - `base_link_frame` to match the odometry `child_frame_id`.
+
+   The IMU frame must have a TF connection to the robot frame. To check it, replace the frame names below with those from your messages:
+
+    ```bash
+    ros2 run tf2_ros tf2_echo base_link imu_link 
+    ```
+
+   Press `Ctrl+C` to stop the command.
+
+3. Run the EKF
+
+   From the directory containing `config/ekf_square.yaml`, run:
+
+   ```bash
+   ros2 run robot_localization ekf_node \
+      --ros-args \
+     -r __node:=ekf_filter_node \
+     --params-file "$(pwd)/config/ekf_square.yaml"
+   ```
+
+   Keep this terminal open and check for warnings. In another terminal, inspect the filtered estimate:
+
+   ```bash
+   ros2 topic echo /odometry/filtered --once
+   ```
+
+   Check that the filter subscribes to both sensor topics:
+
+   ```bash
+   ros2 node info /ekf_filter_node
+   ```
+
+   The filter publishes a separate odometry estimate. Its TF publishing is disabled to avoid conflicting with the simulator's existing transform.
+
+4. Compare the trajectories in RViz
+
+   Start RViz:
+
+   ```bash
+   rviz2 --ros-args -p use_sim_time:=true
+   ```
+
+   1. Set **Fixed Frame** to `odom`, or to your odometry frame.
+   2. Add an **Odometry** display for `/odom`. Set **Keep** to `500` and choose a colour.
+   3. Add another **Odometry** display for `/odometry/filtered`. Set **Keep** to `500` and choose a different colour.
+   4. Leave the robot stationary briefly and check that the two estimates start
+   at approximately the same position and orientation.
+
+   Choose a clear area, then run the square script from Workshop 3:
+
+   ```bash
+   python3 move_square.py
+   ```
+
+Watch the robot in Gazebo and the two trails in RViz. Repeat the square if
+space permits, and take a screenshot of the result. Use RViz's **Reset**
+button to clear the trails between experiments.
+
+### 5. What do you observe?
+
+- How similar are the two trajectories? Where do they differ most?
+- What happens to the estimates during the turns and after several laps?
+- Does either estimated path return to its starting point?
+- How could IMU measurements affect the filtered estimate?
+- How does this experiment relate to the AMCL localisation in Task 1?
+
+Odometry errors can accumulate as the robot moves, but a gap between the
+start and end of the square does not prove drift: the robot may not
+physically return to its exact starting position. Likewise, a smoother or
+more closed trajectory is not necessarily more accurate. An independent
+reference, such as Gazebo ground truth, would be needed to compare accuracy.
+
+
+## Task 2 - Adaptive Monte Carlo Localization (AMCL)
 
 1. Run our simulation environment:
    
@@ -38,7 +200,7 @@
 
 1. Try out other critical parameters of the [AMCL node](https://docs.nav2.org/configuration/packages/configuring-amcl.html) (number of particles (min, max), resample interval) and observe the difference in the localisation results whilst navigating the arena.
 
-## Task 2 - Build your custom world
+## Task 3 - Build your custom world
 
 1. Start Gazebo: `gazebo` (first launch may download models). 
 
