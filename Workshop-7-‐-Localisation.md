@@ -36,7 +36,8 @@ compare the original and filtered odometry in RViz.
 
     ```bash
     ros2 pkg prefix robot_localization
-   ```
+    # sudo apt update & sudo apt install ros-humble-robot-localization 
+    ```
 
    > If the IMU topic is missing, its angular velocity is unavailable, or the
    > package cannot be found, ask a demonstrator before continuing. An all-zero
