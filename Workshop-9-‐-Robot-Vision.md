@@ -17,14 +17,39 @@
 * Try running the node in a non-interactive mode with your saved model: `ros2 run find_object_2d find_object_2d --ros-args -r image:=/limo/depth_camera_link/image_raw -p objects_path:=[path_to_your_objects] -p gui:=false`.
 * Try it out on LIMO with a real object!
 
+### Compare the detectors
+
+Test the colour detector and `find_object_2d` on the same object under the
+following conditions:
+
+- Close to and further from the camera.
+- At the centre and near the edge of the image.
+- Fully visible and partially obscured.
+- Against a background with a similar colour.
+
+For each condition, note whether each detector finds the object, misses it,
+or detects something else. Try a textured object as well as a plain coloured
+one. Which detector performs better in each situation, and why?
+
  ## Task 3: Vision-based control
 * Implement a simple vision-based controller so that the robot always aims at the centre of the detected object.
 * Use one of the above detectors to provide the centre location of the object.
 * Calculate the difference between the image centre and the object's location (it is sufficient to do that for the horizontal axis only).
 * Publish a suitable velocity command (`cmd_vel`) based on the following different controllers:
   - Bang-bang controller: turn in place in the opposite direction to the sign of the calculated difference with a fixed velocity. Try out different speeds and observe the behaviour of the robot.
-  - Bang-bang controller with hysteresis: for less reactive behaviour, introduce a "dead zone" where the robot only corrects its orientation if the difference exceeds a certain threshold. Again, try different combinations of threshold and speed values.
+  - Bang-bang controller with dead-zone: for less reactive behaviour, introduce a "dead zone" where the robot only corrects its orientation if the difference exceeds a certain threshold. Again, try different combinations of threshold and speed values.
   - Proportional controller: adjust the speed of the robot based on the magnitude of the calculated difference. This would require some scaling parameter  (i.e. gain) to map the pixel difference into the speed values. Try out different values of the scaling parameter.
+
+### Test what happens when the object is lost
+
+1. Run your controller and allow the robot to turn towards the object.
+2. Obscure or remove the object from the camera's view.
+3. Observe what the robot does when detections stop arriving.
+4. Modify the controller to publish zero velocity if no detection has been
+   received for a short period.
+5. Make the object visible again and check that the robot resumes centring it.
+
+What might happen if the robot continues to use the last detected position?
 
 ## Task 4: CNN-based object detection [optional]
 
