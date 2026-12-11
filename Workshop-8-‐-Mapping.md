@@ -50,8 +50,7 @@ sudo apt-get install -y ros-humble-slam-toolbox ros-humble-navigation2 \
 <pre><code class="language-bash">zenoh-bridge-ros2dds -e tcp/&lt;ROBOT_IP&gt;:7447
 </code></pre>
 <p>In <strong>every other terminal</strong> you open for this task, first run:</p>
-<pre><code class="language-bash">source /opt/ros/humble/setup.bash
-source /opt/ros/lcas/install/setup.bash
+<pre><code class="language-bash">
 source ~/limo_ws/install/setup.bash
 </code></pre>
 <p>Check that the robot's data is reaching your computer:</p>
