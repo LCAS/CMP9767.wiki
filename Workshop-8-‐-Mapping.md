@@ -110,4 +110,3 @@ The robot does not move to the goal | Did you set the initial pose? Is the goal 
 <p><em>These steps are adapted from the <a href="https://github.com/LCAS/teaching/wiki/CMP3103-Week-9">CMP3103 Week 9 workshop</a>, where you can read more about <code>slam_toolbox</code> and the A* planner.</em></p></body></html>[//]: # (## Preliminaries)
 
 [comment]: # ( First, synchronise your fork with the main repository on GitHub \(`Sync fork`\) as some structural changes were made and new files were added. Then clone or pull the repository to your local PC and re-open it in the dev container using VSC. Rebuild the updated packages `colcon build --symlink-install`, and source the workspace `source install/setup.bash`.)
-
